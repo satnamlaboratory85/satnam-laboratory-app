@@ -1,0 +1,246 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>SATNAM LAB App | Quality Testing for a Healthy Life</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0d47a1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Satnam Lab" />
+<link rel="apple-touch-icon" href="https://flaticon.com" />
+<style>
+    :root {
+      --blue: #0d47a1;
+      --dark-blue: #082f6b;
+      --light-blue: #e8f1fc;
+      --orange: #f57c00;
+      --white: #ffffff;
+      --bg: #f1f5f9;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+/* App Top Header */
+.app-header {
+background: linear-gradient(135deg, var(--blue), #1565c0);
+color: var(--white);
+padding: 14px 16px;
+position: sticky;
+top: 0;
+z-index: 100;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.app-title h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.4px; }
+.app-title h1 span { color: #ffcc80; }
+.app-title p { font-size: 0.72rem; opacity: 0.92; }
+.header-call {
+background: var(--orange); color: white; text-decoration: none;
+padding: 7px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+}
+/* Moving Tagline Strip */
+.app-ticker {
+background: var(--orange); color: white; overflow: hidden; white-space: nowrap; padding: 6px 0; font-size: 0.82rem; font-weight: 700;
+}
+.app-ticker span { display: inline-block; padding-left: 100%; animation: slide 12s linear infinite; }
+@keyframes slide { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+/* App Screens (Tabs) */
+.screen { display: none; padding: 14px; max-width: 720px; margin: 0 auto; }
+.screen.active { display: block; }
+/* Quick Action Cards */
+.quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+.q-card {
+background: var(--white); border-radius: 12px; padding: 14px; text-align: center;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-bottom: 3px solid var(--orange); cursor: pointer; text-decoration: none; color: var(--text);
+}
+.q-card .icon { font-size: 1.6rem; margin-bottom: 4px; display: block; }
+.q-card strong { font-size: 0.86rem; color: var(--blue); display: block; }
+/* Cards & Pills */
+.card {
+background: var(--white); border-radius: 12px; padding: 14px; margin-bottom: 12px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;
+}
+.badge {
+display: inline-block; background: var(--light-blue); color: var(--blue);
+font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 5px;
+}
+.badge-orange { background: #fff3e0; color: #e65100; }
+.pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+.pill {
+padding: 6px 12px; border-radius: 16px; border: 1px solid var(--blue); background: white;
+color: var(--blue); font-size: 0.78rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.pill.active { background: var(--blue); color: white; }
+.search-input {
+width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+font-size: 0.92rem; margin-bottom: 12px;
+}
+.btn {
+display: block; width: 100%; padding: 11px; border-radius: 8px; border: none;
+font-weight: 700; font-size: 0.9rem; text-align: center; text-decoration: none; cursor: pointer;
+}
+.btn-orange { background: var(--orange); color: white; }
+.btn-blue { background: var(--blue); color: white; }
+.btn-green { background: var(--green); color: white; }
+/* Form Controls */
+.fg { margin-bottom: 11px; }
+.fg label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--blue); margin-bottom: 3px; }
+.fg input, .fg textarea, .fg select {
+width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem;
+}
+/* UPI Box */
+.upi-panel {
+background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: 10px; padding: 12px; text-align: center; margin: 12px 0;
+}
+.upi-panel img { width: 140px; height: 140px; margin: 6px auto; display: block; border-radius: 8px; }
+/* Bottom App Navigation Bar */ .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid #cbd5e1; display: flex; justify-content: space-around; padding: 7px 0; z-index: 200; box-shadow: 0 -2px 10px rgba(0,0,0,0.06); } .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); cursor: pointer; position: relative; flex: 1; } .nav-item.active { color: var(--blue); } .nav-item .nav-icon { font-size: 1.25rem; margin-bottom: 2px; } .nav-badge { position: absolute; top: -2px; right: 22%; background: var(--orange); color: white; font-size: 0.68rem; padding: 1px 6px; border-radius: 10px; } SATNAM LABORATORY Quality Testing for a Healthy Life 📞 Call Lab ✨ Quality Testing for a Healthy Life • ਤੁਹਾਡੀ ਸਿਹਤ ਸਾਡੀ ਪਹਿਲ • Up to 35% OFF on Health Packages • Home Collection Advance ₹200 (Adjustable in Final Bill) 🧪Book Lab TestsBlood, Urine, Culture 🩺Health PackagesUp to 35% OFF 📄Send PrescriptionInstant WhatsApp 💬Chat & Alert LabInstant Help 📲 Install App on Your Device Add SATNAM LABORATORY to your Android, iPhone, or Windows desktop for instant access. Install App Now Lab Info & Timings Opp. Municipal Council Office, Near Civil Hospital Chowk Tanda Urmar, Hoshiarpur - 144204, Punjab, India 🕒 Mon–Sat: 8:00 AM – 6:00 PM | Sun: 8:00 AM – 1:00 PM 📍 Navigate to Lab on Google Maps 💳 Home Sample Collection Advance Rule: Book home sample collection with ₹200 advance via UPI. This ₹200 is 100% adjusted in your total test amount upon sample collection, and is non-refundable in case of cancellation. 🛒 Selected Tests & Packages Home Sample Collection Details Patient Name * Mobile Number * Preferred Date & Time * Complete Address * 📲 Pay ₹200 Advance via UPI ⚡ Open UPI App to Pay ₹200
+UPI Transaction ID / UTR No.
+* ₹200 advance is adjusted in total test amount after collection; non-refundable if cancelled.
+
+✅ Confirm Booking on WhatsApp 💬 Lab Assistant & Direct Alert Tap any question for an instant answer, or send an alert directly to the lab mobile. Sat Sri Akal! 🙏 How can SATNAM LABORATORY help you today? 🕒 Timings & Address 💳 ₹200 Advance 🍽️ Fasting Rules 📄 Reports 📞 Call Lab 🔔 Alert Lab Mobile 🏠Home 🧪Tests 🩺Packages 🛒Cart0 💬Chat <script> // Register Service Worker for Offline App + APK + Windows Exe Support if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+// Handle 1-Tap PWA Install Prompt (Android Chrome & Windows Edge/Chrome)
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+e.preventDefault();
+deferredPrompt = e;
+document.getElementById('install-prompt-box').style.display = 'block';
+});
+document.getElementById('install-app-btn').addEventListener('click', async () => {
+if (deferredPrompt) {
+deferredPrompt.prompt();
+await deferredPrompt.userChoice;
+deferredPrompt = null;
+document.getElementById('install-prompt-box').style.display = 'none';
+}
+});
+const APP_DATA = {
+upiId: "7626877534@upi",
+whatsapp: "917626877534",
+tests: [
+{ name: "Complete Blood Count (CBC)", cat: "Blood", prep: "No fasting" },
+{ name: "ESR", cat: "Blood", prep: "No fasting" },
+{ name: "Blood Group & Rh Typing", cat: "Blood", prep: "No fasting" },
+{ name: "Blood Sugar (FBS & PPBS)", cat: "Blood", prep: "8-10 hrs fasting for FBS" },
+{ name: "HbA1c (3-Month Sugar)", cat: "Blood", prep: "No fasting" },
+{ name: "Thyroid Profile (T3, T4, TSH)", cat: "Blood", prep: "No fasting" },
+{ name: "Liver Function Test (LFT)", cat: "Blood", prep: "No fasting" },
+{ name: "Kidney Function Test (KFT)", cat: "Blood", prep: "No fasting" },
+{ name: "Lipid Profile", cat: "Blood", prep: "10-12 hrs fasting" },
+{ name: "Vitamin D3 & Vitamin B12", cat: "Blood", prep: "No fasting" },
+{ name: "Dengue NS1 & IgG/IgM", cat: "Blood", prep: "No fasting" },
+{ name: "Typhoid (Widal / Typhi Dot)", cat: "Blood", prep: "No fasting" },
+{ name: "Malaria Parasite (MP)", cat: "Blood", prep: "No fasting" },
+{ name: "Uric Acid & Calcium", cat: "Blood", prep: "No fasting" },
+{ name: "CRP & RA Factor", cat: "Blood", prep: "No fasting" },
+{ name: "Urine Routine & Microscopy", cat: "Urine", prep: "Morning mid-stream sample" },
+{ name: "Urine Microalbumin", cat: "Urine", prep: "Morning spot sample" },
+{ name: "Urine Pregnancy Test (UPT)", cat: "Urine", prep: "First morning sample" },
+{ name: "Stool Routine & Microscopy", cat: "Stool", prep: "Clean sterile container" },
+{ name: "Stool Occult Blood (FOBT)", cat: "Stool", prep: "Avoid red meat/iron 48 hrs" },
+{ name: "Sputum for AFB (TB Smear)", cat: "Sputum", prep: "Early morning deep cough" },
+{ name: "Sputum Routine & Gram Stain", cat: "Sputum", prep: "Rinse mouth with water first" },
+{ name: "Urine Culture & Sensitivity", cat: "Culture", prep: "Sterile mid-stream urine" },
+{ name: "Blood Culture & Sensitivity", cat: "Culture", prep: "Before antibiotics if possible" },
+{ name: "Sputum Culture & Sensitivity", cat: "Culture", prep: "Morning cough in sterile cup" },
+{ name: "Pus / Wound Swab Culture", cat: "Culture", prep: "Sterile swab collection" },
+{ name: "Stool Culture & Sensitivity", cat: "Culture", prep: "Fresh sample in sterile cup" }
+],
+packages: [
+{ name: "SLP 1 – Basic Routine Package", cat: "Routine (35% Off)", mrp: "₹2,299", desc: "FBS, Urine, CBC, ESR, Lipid, LFT, KFT, Thyroid, Calcium" },
+{ name: "SLP 2 – Essential Routine", cat: "Routine (35% Off)", mrp: "₹2,699", desc: "All SLP 1 tests + HbA1c + Iron Profile" },
+{ name: "SLP 4 – Executive Health", cat: "Routine (35% Off)", mrp: "₹4,999", desc: "SLP 2 + Vit B12, Vit D3, CRP, RA Factor" },
+{ name: "SLP 6 – Satnam Master Full Body", cat: "Routine (35% Off)", mrp: "₹6,999", desc: "Complete 23-Parameter Master Health Checkup" },
+{ name: "Allergy – Food (Veg Only)", cat: "Allergy (25% Off)", mrp: "₹3,850", desc: "Veg Food Panel + Total IgE FREE" },
+{ name: "Allergy – Comprehensive Panel", cat: "Allergy (25% Off)", mrp: "₹8,500", desc: "Food + Inhalant + Drugs + Contacts + Total IgE FREE" },
+{ name: "Diabetes Monitoring Panel", cat: "Diabetes & Heart (20% Off)", mrp: "₹2,500", desc: "FBS, PPBS, HbA1c, KFT, Microalbumin, Lipid" },
+{ name: "Heart Screening Panel", cat: "Diabetes & Heart (20% Off)", mrp: "₹4,600", desc: "Lipid, ApoA-1, ApoB, Lp(a), hs-CRP, Homocysteine" },
+{ name: "Preventive Cancer (Female)", cat: "Cancer (20% Off)", mrp: "₹17,190", desc: "HE-4, CEA, ROMA, AFP, CA-125, CA 19.9, CA 15.3, CYFRA 21.1" },
+{ name: "Preventive Cancer (Male)", cat: "Cancer (20% Off)", mrp: "₹13,130", desc: "CEA, AFP, CA 19.9, CA 72.4, CYFRA 21.1, Free & Total PSA" },
+{ name: "Arthritis Profile Basic Plus", cat: "Arthritis (20% Off)", mrp: "₹2,540", desc: "RA Factor, ANA, CBC, Uric Acid, CRP, ASO" },
+{ name: "PCOD Profile Advance", cat: "PCOD & Infertility (20% Off)", mrp: "₹6,740", desc: "Glucose, Insulin, LH, FSH, Prolactin, TSH, AMH, Lipid, HOMA-IR" },
+{ name: "Thalassemia Profile", cat: "Anemia (20% Off)", mrp: "₹2,250", desc: "Hb Electrophoresis, CBC, Ferritin, Iron, TIBC" }
+]
+};
+let appCart = [];
+let activeTestFilter = "All";
+let activePkgFilter = "All";
+// Setup UPI QR
+const upiUri = upi://pay?pa=${encodeURIComponent(APP_DATA.upiId)}&pn=SATNAM%20LABORATORY&am=200&cu=INR&tn=Home%20Collection%20Advance;
+document.getElementById("app-upi-qr").src = https://qrserver.com{encodeURIComponent(upiUri)};
+document.getElementById("app-upi-label").textContent = UPI ID: ${APP_DATA.upiId} | Amount: ₹200;
+document.getElementById("app-upi-btn").href = upiUri;
+function switchTab(tab) {
+document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+document.getElementById("screen-" + tab).classList.add("active");
+document.getElementById("nav-" + tab).classList.add("active");
+window.scrollTo(0, 0);
+}
+function renderAppTests() {
+const cats = ["All", "Blood", "Urine", "Stool", "Sputum", "Culture"];
+document.getElementById("app-test-pills").innerHTML = cats.map(c =>
+<button class="pill ${c === activeTestFilter ? 'active' : ''}" onclick="activeTestFilter='${c}'; renderAppTests();">${c}</button>
+).join("");
+const q = document.getElementById("app-search").value.toLowerCase();
+const filtered = APP_DATA.tests.filter(t =>
+(activeTestFilter === "All" || t.cat === activeTestFilter) &&
+(t.name.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q))
+);
+document.getElementById("app-tests-list").innerHTML = filtered.map(t =><div class="card"><span class="badge">${t.cat} Test</span><h4 style="font-size:0.96rem; margin-bottom:4px;">${t.name}</h4><p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">Prep: ${t.prep}</p><div style="display:flex; gap:8px;"><button class="btn btn-orange" style="padding:8px; font-size:0.82rem;" onclick="addAppCart('${t.name}')">+ Add to Cart</button><a href="tel:+917626877534" class="btn btn-blue" style="padding:8px; font-size:0.82rem;">📞 Call for Price</a></div></div>).join("");
+}
+function renderAppPackages() {
+const cats = ["All", ...new Set(APP_DATA.packages.map(p => p.cat))];
+document.getElementById("app-pkg-pills").innerHTML = cats.map(c =>
+<button class="pill ${c === activePkgFilter ? 'active' : ''}" onclick="activePkgFilter='${c}'; renderAppPackages();">${c}</button>
+).join("");
+const filtered = activePkgFilter === "All" ? APP_DATA.packages : APP_DATA.packages.filter(p => p.cat === activePkgFilter);
+document.getElementById("app-pkg-list").innerHTML = filtered.map(p =><div class="card"><span class="badge badge-orange">${p.cat}</span><h4 style="font-size:0.98rem; color:var(--blue); margin-bottom:4px;">${p.name}</h4><p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">${p.desc}</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:1.1rem; color:var(--blue);">MRP: ${p.mrp}</strong><button class="btn btn-orange" style="width:auto; padding:8px 14px; font-size:0.84rem;" onclick="addAppCart('${p.name} (${p.mrp})')">+ Add to Cart</button></div></div>).join("");
+}
+function addAppCart(item) {
+if (!appCart.includes(item)) appCart.push(item);
+updateAppCart();
+switchTab("cart");
+}
+function removeAppCart(idx) {
+appCart.splice(idx, 1);
+updateAppCart();
+}
+function updateAppCart() {
+document.getElementById("app-cart-badge").textContent = appCart.length;
+const el = document.getElementById("app-cart-items");
+if (appCart.length === 0) {
+el.innerHTML = <p style="font-size:0.85rem; color:var(--muted);">No tests selected yet. Go to Tests or Packages tab to add.</p>;
+} else {
+el.innerHTML = appCart.map((item, i) =><div style="display:flex; justify-content:space-between; align-items:center; padding:8px; background:var(--bg); border-radius:6px; margin-bottom:6px; font-size:0.84rem; font-weight:600;"><span>${item}</span><button onclick="removeAppCart(${i})" style="background:#fee2e2; color:#b91c1c; border:none; padding:3px 8px; border-radius:4px; font-weight:700;">✕</button></div>).join("");
+}
+}
+function submitAppBooking() {
+if (appCart.length === 0) { alert("Please add at least one test or package first."); return; }
+const name = document.getElementById("app-name").value.trim();
+const phone = document.getElementById("app-phone").value.trim();
+const slot = document.getElementById("app-slot").value.trim();
+const addr = document.getElementById("app-address").value.trim();
+const utr = document.getElementById("app-utr").value.trim() || "Sharing screenshot";
+if (!name || !phone || !slot || !addr) { alert("Please fill all required fields."); return; }
+const msg = *APP BOOKING - SATNAM LABORATORY*\n\n*Patient:* ${name}\n*Mobile:* ${phone}\n*Tests (${appCart.length}):*\n- ${appCart.join("\n- ")}\n\n*Slot:* ${slot}\n*Address:* ${addr}\n*₹200 UPI Advance Ref:* ${utr}\n\n*Policy Agreed:* ₹200 advance adjustable in final bill; non-refundable if cancelled.;
+window.open(https://wa.me{APP_DATA.whatsapp}?text=${encodeURIComponent(msg)}, "_blank");
+}
+function appBotReply(type) {
+const log = document.getElementById("app-chat-log");
+const replies = {
+timings: "🕒 Mon–Sat: 8 AM – 6 PM | Sun: 8 AM – 1 PM. Opp. Municipal Council Office, Near Civil Hospital Chowk, Tanda Urmar.",
+advance: "💳 ₹200 advance confirms home sample collection. It is 100% adjusted in your final test bill, and non-refundable if cancelled.",
+fasting: "🍽️ Fasting Blood Sugar (8–10 hrs) & Lipid Profile (10–12 hrs) require fasting. Other routine blood/urine tests do not.",
+reports: "📄 Routine Blood & Urine reports arrive same day on WhatsApp. Culture tests take 48–72 hours."
+};
+log.innerHTML += <div style="background:var(--light-blue); padding:8px 10px; border-radius:8px; margin-bottom:8px;">${replies[type]}</div>;
+}
+renderAppTests(); renderAppPackages(); updateAppCart(); ```
