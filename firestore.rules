@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == "6t6N4LdsluOPpWqBjhhgQjED0a83";
+    }
+
+    // Public may view the public catalogue; only the admin may change it.
+    match /tests/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /packages/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Booking requests can be submitted without an account.
+    // Only the authenticated admin can read, update or delete requests.
+    match /bookings/{bookingId} {
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          "name","phone","address","selection","date","time","notes","status","createdAt"
+        ]) &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() >= 2 &&
+        request.resource.data.name.size() <= 80 &&
+        request.resource.data.phone is string &&
+        request.resource.data.phone.size() >= 8 &&
+        request.resource.data.phone.size() <= 15 &&
+        request.resource.data.address is string &&
+        request.resource.data.address.size() >= 5 &&
+        request.resource.data.address.size() <= 500 &&
+        request.resource.data.selection is string &&
+        request.resource.data.selection.size() >= 2 &&
+        request.resource.data.selection.size() <= 300 &&
+        request.resource.data.date is string &&
+        request.resource.data.time is string &&
+        request.resource.data.notes is string &&
+        request.resource.data.notes.size() <= 300 &&
+        request.resource.data.status == "new";
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

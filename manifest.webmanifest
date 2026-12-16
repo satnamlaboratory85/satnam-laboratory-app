@@ -1,0 +1,18 @@
+{
+  "name": "SATNAM LABORATORY",
+  "short_name": "SATNAM LAB",
+  "description": "Laboratory tests and home collection booking",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#123c70",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
