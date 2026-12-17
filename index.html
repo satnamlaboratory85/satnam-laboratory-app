@@ -9,6 +9,24 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <title>SATNAM LABORATORY</title>
+  <style>
+    .admin-tools{display:grid;gap:12px;margin-top:14px}
+    .admin-row{background:#fff;border:1px solid #dbe3ee;border-radius:10px;padding:12px;margin:8px 0}
+    .admin-row p{margin:5px 0;color:#475569;font-size:.88rem}
+    .admin-row button{margin:6px 6px 0 0;width:auto;display:inline-block;padding:7px 12px}
+    .admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .admin-grid label{display:block;font-size:.82rem;font-weight:700;color:#123c70}
+    .admin-grid input,.admin-grid select,.admin-grid textarea{display:block;width:100%;margin-top:4px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .admin-actions .btn{width:auto;min-width:120px}
+    .hidden{display:none!important}
+    .small-note{font-size:.82rem;color:#64748b}
+    .catalog-card,.info-card{overflow-wrap:anywhere}
+    .price-line{font-weight:700;color:#0d47a1;margin-top:6px}
+    .directory-search{display:grid;gap:8px;margin:12px 0}
+    .directory-search input{padding:10px;border:1px solid #cbd5e1;border-radius:8px;width:100%}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -20,7 +38,6 @@
       <option value="en">English</option><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">हिन्दी</option>
     </select>
   </header>
-
   <main>
     <section id="home" class="hero">
       <p class="eyebrow" data-i18n="welcome">WELCOME TO</p>
@@ -31,26 +48,23 @@
         <a class="btn light" href="#tests" data-i18n="viewTests">View Tests</a>
       </div>
     </section>
-
     <nav class="quicklinks" aria-label="Main navigation">
       <a href="#tests">🧪 <span data-i18n="tests">Tests</span></a>
       <a href="#packages">🩺 <span data-i18n="packages">Packages</span></a>
       <a href="#booking">📅 <span data-i18n="booking">Booking</span></a>
       <a href="#location">📍 <span data-i18n="location">Location</span></a>
+      <a href="#centres">🏥 NABL Centres</a>
     </nav>
-
     <section class="section" id="tests">
       <div class="section-heading"><div><p class="eyebrow" data-i18n="explore">EXPLORE</p><h2 data-i18n="testsMenu">Tests Menu</h2></div></div>
       <input id="testSearch" class="search" type="search" placeholder="Search tests…" data-i18n-placeholder="searchTests">
-      <div id="testsList" class="catalog"><p class="muted" data-i18n="loading">Loading…</p></div>
+      <div id="testsList" class="catalog"><p class="muted">Loading…</p></div>
     </section>
-
     <section class="section tint" id="packages">
       <p class="eyebrow" data-i18n="valueCare">VALUE & CARE</p>
       <h2 data-i18n="healthPackages">Health Packages & Panels</h2>
-      <div id="packagesList" class="catalog"><p class="muted" data-i18n="loading">Loading…</p></div>
+      <div id="packagesList" class="catalog"><p class="muted">Loading…</p></div>
     </section>
-
     <section class="section" id="booking">
       <p class="eyebrow" data-i18n="convenient">CONVENIENT & SIMPLE</p>
       <h2 data-i18n="bookCollection">Book Home Collection</h2>
@@ -73,29 +87,28 @@
         <p id="bookingStatus" class="status" role="status" aria-live="polite"></p>
       </form>
     </section>
-
     <section class="section tint" id="location">
-      <p class="eyebrow" data-i18n="visitUs">VISIT US</p>
-      <h2 data-i18n="labLocation">Laboratory Location</h2>
+      <p class="eyebrow" data-i18n="visitUs">VISIT US</p><h2 data-i18n="labLocation">Laboratory Location</h2>
       <div class="info-card">
         <h3>SATNAM LABORATORY</h3>
         <p data-i18n="labAddress">Opposite Office of Nagar Council, Near Government Hospital Chowk, Tanda Urmar, Hoshiarpur, Punjab.</p>
-        <a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Satnam+Laboratory+Tanda+Urmar+Hoshiarpur" data-i18n="getDirections">Get Directions ↗</a>
-        <hr>
+        <a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Satnam+Laboratory+Tanda+Urmar+Hoshiarpur" data-i18n="getDirections">Get Directions ↗</a><hr>
         <p><strong data-i18n="phoneLabel">Phone / WhatsApp:</strong> <a href="tel:+917626877534">7626877534</a></p>
         <p><strong data-i18n="hours">Working hours:</strong> <span>8:00 AM – 6:00 PM</span></p>
         <p><strong>Home collection area:</strong> <span>Tanda Urmar and nearby areas</span></p>
         <p><strong data-i18n="services">Services:</strong> <span data-i18n="servicesText">Laboratory tests, home sample collection and ECG (confirm availability before booking).</span></p>
       </div>
     </section>
-
     <section class="section" id="centres">
       <p class="eyebrow" data-i18n="directory">DIRECTORY</p>
-      <h2 data-i18n="nablDirectory">NABL Laboratory Directory</h2>
-      <p class="muted" data-i18n="nablIntro">Use the official NABL directory to verify each laboratory, its current accreditation status and accredited test scope. A collection point is not automatically an accredited laboratory.</p>
-      <a class="btn outline" href="https://nabl-india.org/" target="_blank" rel="noopener" data-i18n="officialNabl">Open Official NABL Website ↗</a>
+      <h2 data-i18n="nablDirectory">NABL Laboratory & Collection Centre Directory</h2>
+      <p class="muted">Search centres published by SATNAM LABORATORY. Accreditation claims should be checked against current NABL records.</p>
+      <div class="directory-search">
+        <input id="centreSearch" type="search" placeholder="Search by lab, city, district or PIN code">
+      </div>
+      <div id="centresList" class="catalog"><p class="muted">Loading centres…</p></div>
+      <a class="btn outline" href="https://nabl-india.org/" target="_blank" rel="noopener">Open Official NABL Website ↗</a>
     </section>
-
     <section class="section admin-section" id="admin">
       <details>
         <summary data-i18n="adminAccess">Laboratory Admin</summary>
@@ -107,24 +120,62 @@
             <button class="btn outline hidden" type="button" id="logoutBtn" data-i18n="logout">Log out</button>
             <p id="adminStatus" class="status" role="status"></p>
           </form>
-          <div id="adminDashboard" class="hidden">
-            <h3 data-i18n="bookingRequests">Online booking requests</h3>
-            <div id="adminBookings"></div>
-            <h3 data-i18n="manageCatalog">Manage tests & packages</h3>
+          <div id="adminDashboard" class="hidden admin-tools">
+            <h3>Online booking requests</h3><div id="adminBookings"></div>
+            <h3>Manual Test / Package Entry</h3>
             <form id="catalogForm" class="form-card">
-              <label><span data-i18n="itemType">Type</span><select name="type"><option value="tests">Test</option><option value="packages">Package</option></select></label>
-              <label><span data-i18n="itemName">Name</span><input name="name" required maxlength="100"></label>
-              <label><span data-i18n="itemPrice">Price (₹)</span><input name="price" type="number" min="0" step="1" required></label>
-              <label><span data-i18n="itemDetails">Details</span><textarea name="details" maxlength="500" rows="2"></textarea></label>
-              <button class="btn primary" type="submit" data-i18n="addItem">Add item</button>
+              <input type="hidden" name="itemId">
+              <div class="admin-grid">
+                <label>Type<select name="type"><option value="tests">Test</option><option value="packages">Package</option></select></label>
+                <label>Name<input name="name" required maxlength="120"></label>
+                <label>Category<input name="category" maxlength="80" placeholder="e.g. Biochemistry"></label>
+                <label>Sample type<input name="sampleType" maxlength="80" placeholder="e.g. Blood / Serum"></label>
+                <label>MRP (₹)<input name="mrp" type="number" min="0" step="0.01"></label>
+                <label>Special price (₹)<input name="price" type="number" min="0" step="0.01"></label>
+                <label>Preparation / details<textarea name="details" maxlength="700" rows="2"></textarea></label>
+                <label>Active<select name="active"><option value="true">Yes</option><option value="false">No</option></select></label>
+              </div>
+              <div class="admin-actions">
+                <button class="btn primary" type="submit" id="catalogSave">Save item</button>
+                <button class="btn outline" type="button" id="catalogCancel">Clear / Cancel edit</button>
+              </div>
+              <p class="small-note">For packages, use Details to list included tests. Prices must be confirmed by the laboratory before publishing.</p>
             </form>
-            <div id="adminCatalog"></div>
+            <h3>Bulk upload tests / packages</h3>
+            <div class="form-card">
+              <p class="small-note">Choose an .xlsx, .xls or .csv file. Required column: name. Supported columns: type, category, sampleType, mrp, price, details, active. Type must be tests or packages. Existing records are not overwritten; uploads add new records.</p>
+              <label>Excel / CSV file<input id="catalogFile" type="file" accept=".xlsx,.xls,.csv"></label>
+              <div class="admin-actions"><button class="btn primary" type="button" id="bulkUploadBtn">Upload file</button><button class="btn outline" type="button" id="downloadTemplateBtn">Download CSV template</button></div>
+              <p id="bulkStatus" class="status" role="status"></p>
+            </div>
+            <h3>Manage catalogue</h3><div id="adminCatalog"></div>
+            <h3>Add / Manage NABL Collection Centres</h3>
+            <form id="centreForm" class="form-card">
+              <input type="hidden" name="centreId">
+              <div class="admin-grid">
+                <label>Laboratory name<input name="labName" required maxlength="150"></label>
+                <label>Collection centre name<input name="centreName" required maxlength="150"></label>
+                <label>State<input name="state" value="Punjab" required maxlength="60"></label>
+                <label>District<input name="district" required maxlength="80"></label>
+                <label>City / Town<input name="city" required maxlength="80"></label>
+                <label>PIN code<input name="pincode" inputmode="numeric" maxlength="6"></label>
+                <label>Full address<textarea name="address" required maxlength="500" rows="2"></textarea></label>
+                <label>Contact number<input name="phone" maxlength="20"></label>
+                <label>NABL certificate / lab ID<input name="certificate" maxlength="100"></label>
+                <label>Accreditation valid until<input name="validUntil" type="date"></label>
+                <label>Maps URL<input name="mapsUrl" type="url" maxlength="500"></label>
+                <label>Verified<select name="verified"><option value="false">No – pending verification</option><option value="true">Yes – verified</option></select></label>
+                <label>Active<select name="active"><option value="true">Yes</option><option value="false">No</option></select></label>
+              </div>
+              <div class="admin-actions"><button class="btn primary" type="submit">Save centre</button><button class="btn outline" type="button" id="centreCancel">Clear / Cancel edit</button></div>
+              <p class="small-note">Only mark a centre verified after checking the laboratory's current NABL accreditation and its documented collection-centre relationship.</p>
+            </form>
+            <div id="adminCentres"></div>
           </div>
         </div>
       </details>
     </section>
   </main>
-
   <footer><strong>SATNAM LABORATORY</strong><p>7626877534 · Tanda Urmar, Hoshiarpur, Punjab</p><small data-i18n="footerNote">Information and prices should be confirmed with the laboratory before a visit.</small></footer>
   <script type="module" src="app.js"></script>
 </body>
