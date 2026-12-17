@@ -15,6 +15,15 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // NABL laboratory and collection centre directory
+    match /nabl_centres/{centreId} {
+      allow read: if isAdmin() ||
+        (resource.data.verified == true &&
+         resource.data.active == true);
+
+      allow create, update, delete: if isAdmin();
+    }
+
     // Booking requests can be submitted without an account.
     // Only the authenticated admin can read, update or delete requests.
     match /bookings/{bookingId} {
