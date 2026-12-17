@@ -2,10 +2,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
-      return request.auth != null && request.auth.uid == "6t6N4LdsluOPpWqBjhhgQjED0a83";
+      return request.auth != null &&
+        request.auth.uid == "6t6N4LdsluOPpWqBjhhgQjED0a83";
     }
 
-    // Public may view the public catalogue; only the admin may change it.
     match /tests/{itemId} {
       allow read: if true;
       allow create, update, delete: if isAdmin();
@@ -14,18 +14,11 @@ service cloud.firestore {
       allow read: if true;
       allow create, update, delete: if isAdmin();
     }
-
-    // NABL laboratory and collection centre directory
     match /nabl_centres/{centreId} {
       allow read: if isAdmin() ||
-        (resource.data.verified == true &&
-         resource.data.active == true);
-
+        (resource.data.verified == true && resource.data.active == true);
       allow create, update, delete: if isAdmin();
     }
-
-    // Booking requests can be submitted without an account.
-    // Only the authenticated admin can read, update or delete requests.
     match /bookings/{bookingId} {
       allow create: if
         request.resource.data.keys().hasOnly([

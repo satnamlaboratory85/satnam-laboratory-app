@@ -1,0 +1,3 @@
+type,name,category,sampleType,mrp,price,details,active
+tests,Complete Blood Count (CBC),Haematology,EDTA Blood,500,300,Complete blood count,true
+packages,Basic Health Check-up,Health Package,,2299,1499,"FBS; CBC; LFT; KFT",true
